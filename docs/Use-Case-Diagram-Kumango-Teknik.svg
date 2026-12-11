@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1110" viewBox="0 0 1560 1110" font-family="Noto Sans, Segoe UI, Arial, sans-serif">
+<defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M1 1 L11 6 L1 11" fill="none" stroke="#000" stroke-width="1.2"/></marker><marker id="tri" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" orient="auto"><path d="M1 1 L15 8 L1 15 Z" fill="#fff" stroke="#000" stroke-width="1.2"/></marker></defs>
+<rect width="1560" height="1110" fill="#fff"/>
+<path d="M1 1 H1559 V1109 H1 Z" fill="none" stroke="#000"/><path d="M1 1 H330 V20 L320 28 H1" fill="#fff" stroke="#000"/>
+<text x="8" y="19" font-size="14"><tspan font-weight="700">uc</tspan>  [Use Case Diagram CV. Kumango Teknik]</text>
+<rect x="290" y="46" width="1010" height="1039" fill="#7dcff5" stroke="#000"/>
+<text x="795.0" y="63" font-size="13" text-anchor="middle">Sistem Website Company Profile dan Penjualan CV. Kumango Teknik</text>
+<g stroke="#000" stroke-width="1.2" fill="none"><circle cx="80" cy="210" r="12" fill="#7dcff5"/><path d="M80 222 V258 M58 234 H102 M80 258 L62 288 M80 258 L98 288"/></g>
+<text x="80" y="307" font-size="13" text-anchor="middle">Public</text>
+<g stroke="#000" stroke-width="1.2" fill="none"><circle cx="80" cy="720" r="12" fill="#7dcff5"/><path d="M80 732 V768 M58 744 H102 M80 768 L62 798 M80 768 L98 798"/></g>
+<text x="80" y="817" font-size="13" text-anchor="middle">Pembeli</text>
+<g stroke="#000" stroke-width="1.2" fill="none"><circle cx="1440" cy="420" r="12" fill="#7dcff5"/><path d="M1440 432 V468 M1418 444 H1462 M1440 468 L1422 498 M1440 468 L1458 498"/></g>
+<text x="1440" y="517" font-size="13" text-anchor="middle">Administrator</text>
+<path d="M80.0 704.0 L80.0 328.0" fill="none" stroke="#000" stroke-width="1.1" marker-end="url(#tri)"/>
+<path d="M104.0 220.0 L150.0 220.0 L150.0 110.0 L310.0 110.0" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M104.0 230.0 L174.0 230.0 L174.0 195.0 L315.0 195.0" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M104.0 240.0 L198.0 240.0 L198.0 280.0 L330.0 280.0" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M104.0 250.0 L222.0 250.0 L222.0 365.0 L320.0 365.0" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M104.0 260.0 L246.0 260.0 L246.0 450.0 L355.0 450.0" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M104.0 734.0 L145.0 734.0 L145.0 575.0 L365.0 575.0" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M104.0 742.0 L171.0 742.0 L171.0 680.0 L335.0 680.0" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M104.0 750.0 L197.0 750.0 L197.0 790.0 L305.0 790.0" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M104.0 758.0 L223.0 758.0 L223.0 905.0 L305.0 905.0" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M104.0 766.0 L249.0 766.0 L249.0 1020.0 L325.0 1020.0" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M1416.0 422.0 L1395.0 422.0 L1395.0 105.0 L1285.0 105.0" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M1416.0 430.0 L1384.0 430.0 L1384.0 200.0 L1275.0 200.0" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M1416.0 438.0 L1373.0 438.0 L1373.0 290.0 L1265.0 290.0" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M1416.0 446.0 L1362.0 446.0 L1362.0 380.0 L1260.0 380.0" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M1416.0 454.0 L1351.0 454.0 L1351.0 470.0 L1255.0 470.0" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M1416.0 462.0 L1340.0 462.0 L1340.0 575.0 L1290.0 575.0" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M1416.0 470.0 L1329.0 470.0 L1329.0 690.0 L1290.0 690.0" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M1416.0 478.0 L1318.0 478.0 L1318.0 805.0 L1290.0 805.0" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M1416.0 414.0 L1340.0 414.0 L1340.0 425.0 L985.0 425.0 L932.3 435.8" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M595.0 680.0 Q665.0 633.5 557.0 587.0" fill="none" stroke="#000" stroke-width="1.1" stroke-dasharray="6 5" marker-end="url(#open)"/>
+<text x="0" y="0" font-size="11.5" text-anchor="middle" paint-order="stroke" stroke="#7dcff5" stroke-width="4"></text>
+<path d="M625.0 790.0 Q681.0 688.5 557.0 587.0" fill="none" stroke="#000" stroke-width="1.1" stroke-dasharray="6 5" marker-end="url(#open)"/>
+<text x="0" y="0" font-size="11.5" text-anchor="middle" paint-order="stroke" stroke="#7dcff5" stroke-width="4"></text>
+<path d="M625.0 905.0 Q697.0 746.0 557.0 587.0" fill="none" stroke="#000" stroke-width="1.1" stroke-dasharray="6 5" marker-end="url(#open)"/>
+<text x="0" y="0" font-size="11.5" text-anchor="middle" paint-order="stroke" stroke="#7dcff5" stroke-width="4"></text>
+<path d="M605.0 1020.0 Q713.0 803.5 557.0 587.0" fill="none" stroke="#000" stroke-width="1.1" stroke-dasharray="6 5" marker-end="url(#open)"/>
+<text x="0" y="0" font-size="11.5" text-anchor="middle" paint-order="stroke" stroke="#7dcff5" stroke-width="4"></text>
+<text x="700" y="655" font-size="11.5" text-anchor="middle" paint-order="stroke" stroke="#7dcff5" stroke-width="4">&lt;&lt;include&gt;&gt;</text>
+<path d="M985.0 105.0 L851.4 423.2" fill="none" stroke="#000" stroke-width="1.1" stroke-dasharray="6 5" marker-end="url(#open)"/>
+<path d="M995.0 200.0 L857.4 423.4" fill="none" stroke="#000" stroke-width="1.1" stroke-dasharray="6 5" marker-end="url(#open)"/>
+<path d="M1005.0 290.0 L869.2 424.1" fill="none" stroke="#000" stroke-width="1.1" stroke-dasharray="6 5" marker-end="url(#open)"/>
+<path d="M1010.0 380.0 L900.3 427.8" fill="none" stroke="#000" stroke-width="1.1" stroke-dasharray="6 5" marker-end="url(#open)"/>
+<path d="M1015.0 470.0 L950.6 464.5" fill="none" stroke="#000" stroke-width="1.1" stroke-dasharray="6 5" marker-end="url(#open)"/>
+<path d="M980.0 575.0 L874.1 485.5" fill="none" stroke="#000" stroke-width="1.1" stroke-dasharray="6 5" marker-end="url(#open)"/>
+<path d="M980.0 690.0 L857.1 486.6" fill="none" stroke="#000" stroke-width="1.1" stroke-dasharray="6 5" marker-end="url(#open)"/>
+<path d="M980.0 805.0 L850.9 486.8" fill="none" stroke="#000" stroke-width="1.1" stroke-dasharray="6 5" marker-end="url(#open)"/>
+<text x="900" y="300" font-size="11.5" text-anchor="middle" paint-order="stroke" stroke="#7dcff5" stroke-width="4">&lt;&lt;include&gt;&gt;</text>
+<path d="M738.7 150.4 L588.3 128.2" fill="none" stroke="#000" stroke-width="1.1" stroke-dasharray="6 5" marker-end="url(#open)"/>
+<text x="664" y="133" font-size="11.5" text-anchor="middle" fill="#000" paint-order="stroke" stroke="#7dcff5" stroke-width="4">&lt;&lt;extend&gt;&gt;</text>
+<path d="M745.8 630.4 L548.6 591.5" fill="none" stroke="#000" stroke-width="1.1" stroke-dasharray="6 5" marker-end="url(#open)"/>
+<text x="667" y="605" font-size="11.5" text-anchor="middle" fill="#000" paint-order="stroke" stroke="#7dcff5" stroke-width="4">&lt;&lt;extend&gt;&gt;</text>
+<path d="M726.4 797.0 L623.4 794.2" fill="none" stroke="#000" stroke-width="1.1" stroke-dasharray="6 5" marker-end="url(#open)"/>
+<text x="689" y="784" font-size="11.5" text-anchor="middle" fill="#000" paint-order="stroke" stroke="#7dcff5" stroke-width="4">&lt;&lt;extend&gt;&gt;</text>
+<path d="M738.9 938.0 L599.6 921.2" fill="none" stroke="#000" stroke-width="1.1" stroke-dasharray="6 5" marker-end="url(#open)"/>
+<text x="717" y="922" font-size="11.5" text-anchor="middle" fill="#000" paint-order="stroke" stroke="#7dcff5" stroke-width="4">&lt;&lt;extend&gt;&gt;</text>
+<path d="M1135.0 921.0 L1135.0 841.0" fill="none" stroke="#000" stroke-width="1.1" stroke-dasharray="6 5" marker-end="url(#open)"/>
+<text x="1177" y="885" font-size="11.5" text-anchor="middle" fill="#000" paint-order="stroke" stroke="#7dcff5" stroke-width="4">&lt;&lt;extend&gt;&gt;</text>
+<ellipse cx="465" cy="110" rx="155" ry="30" fill="#7dcff5" stroke="#000" stroke-width="1.1"/>
+<text x="465" y="114.5" font-size="12.5" text-anchor="middle">Lihat Profil Perusahaan &amp; Legalitas</text>
+<ellipse cx="465" cy="195" rx="150" ry="30" fill="#7dcff5" stroke="#000" stroke-width="1.1"/>
+<text x="465" y="199.5" font-size="12.5" text-anchor="middle">Lihat Sertifikasi &amp; Data Teknisi</text>
+<ellipse cx="465" cy="280" rx="135" ry="30" fill="#7dcff5" stroke="#000" stroke-width="1.1"/>
+<text x="465" y="284.5" font-size="12.5" text-anchor="middle">Lihat Portofolio Proyek</text>
+<ellipse cx="465" cy="365" rx="145" ry="30" fill="#7dcff5" stroke="#000" stroke-width="1.1"/>
+<text x="465" y="369.5" font-size="12.5" text-anchor="middle">Lihat Katalog Barang &amp; Jasa</text>
+<ellipse cx="465" cy="450" rx="110" ry="30" fill="#7dcff5" stroke="#000" stroke-width="1.1"/>
+<text x="465" y="454.5" font-size="12.5" text-anchor="middle">Registrasi Akun</text>
+<ellipse cx="465" cy="575" rx="100" ry="30" fill="#7dcff5" stroke="#000" stroke-width="1.1"/>
+<text x="465" y="579.5" font-size="12.5" text-anchor="middle">Login Akun</text>
+<ellipse cx="465" cy="680" rx="130" ry="30" fill="#7dcff5" stroke="#000" stroke-width="1.1"/>
+<text x="465" y="684.5" font-size="12.5" text-anchor="middle">Kelola Profil Pelanggan</text>
+<ellipse cx="465" cy="790" rx="160" ry="30" fill="#7dcff5" stroke="#000" stroke-width="1.1"/>
+<text x="465" y="794.5" font-size="12.5" text-anchor="middle">Kelola Keranjang &amp; Checkout Barang</text>
+<ellipse cx="465" cy="905" rx="160" ry="30" fill="#7dcff5" stroke="#000" stroke-width="1.1"/>
+<text x="465" y="909.5" font-size="12.5" text-anchor="middle">Lihat Riwayat &amp; Status Pemesanan</text>
+<ellipse cx="465" cy="1020" rx="140" ry="30" fill="#7dcff5" stroke="#000" stroke-width="1.1"/>
+<text x="465" y="1024.5" font-size="12.5" text-anchor="middle">Pengajuan Konsultasi Jasa</text>
+<ellipse cx="838" cy="165" rx="110" ry="34" fill="#7dcff5" stroke="#000" stroke-width="1.1"/>
+<text x="838" y="161.5" font-size="12.5" text-anchor="middle">Unduh Dokumen Legalitas</text>
+<text x="838" y="177.5" font-size="12.5" text-anchor="middle">(PDF ber-watermark)</text>
+<ellipse cx="838" cy="455" rx="118" ry="32" fill="#7dcff5" stroke="#000" stroke-width="1.1"/>
+<text x="838" y="459.5" font-size="12.5" text-anchor="middle">Login Panel Administrator</text>
+<ellipse cx="820" cy="645" rx="85" ry="30" fill="#7dcff5" stroke="#000" stroke-width="1.1"/>
+<text x="820" y="649.5" font-size="12.5" text-anchor="middle">Lupa Password</text>
+<ellipse cx="838" cy="800" rx="112" ry="34" fill="#7dcff5" stroke="#000" stroke-width="1.1"/>
+<text x="838" y="796.5" font-size="12.5" text-anchor="middle">Pembayaran Otomatis via</text>
+<text x="838" y="812.5" font-size="12.5" text-anchor="middle">Payment Gateway</text>
+<ellipse cx="838" cy="950" rx="108" ry="30" fill="#7dcff5" stroke="#000" stroke-width="1.1"/>
+<text x="838" y="954.5" font-size="12.5" text-anchor="middle">Ajukan Refund / Komplain</text>
+<ellipse cx="1135" cy="955" rx="125" ry="34" fill="#7dcff5" stroke="#000" stroke-width="1.1"/>
+<text x="1135" y="951.5" font-size="12.5" text-anchor="middle">Cetak / Export Laporan</text>
+<text x="1135" y="967.5" font-size="12.5" text-anchor="middle">(PDF &amp; Excel)</text>
+<ellipse cx="1135" cy="105" rx="150" ry="34" fill="#7dcff5" stroke="#000" stroke-width="1.1"/>
+<text x="1135" y="101.5" font-size="12.5" text-anchor="middle">Kelola Data Profil &amp; Legalitas</text>
+<text x="1135" y="117.5" font-size="12.5" text-anchor="middle">Perusahaan</text>
+<ellipse cx="1135" cy="200" rx="140" ry="30" fill="#7dcff5" stroke="#000" stroke-width="1.1"/>
+<text x="1135" y="204.5" font-size="12.5" text-anchor="middle">Kelola Data Portofolio Proyek</text>
+<ellipse cx="1135" cy="290" rx="130" ry="30" fill="#7dcff5" stroke="#000" stroke-width="1.1"/>
+<text x="1135" y="294.5" font-size="12.5" text-anchor="middle">Kelola Master Data Barang</text>
+<ellipse cx="1135" cy="380" rx="125" ry="30" fill="#7dcff5" stroke="#000" stroke-width="1.1"/>
+<text x="1135" y="384.5" font-size="12.5" text-anchor="middle">Kelola Master Data Jasa</text>
+<ellipse cx="1135" cy="470" rx="120" ry="30" fill="#7dcff5" stroke="#000" stroke-width="1.1"/>
+<text x="1135" y="474.5" font-size="12.5" text-anchor="middle">Kelola Data Pelanggan</text>
+<ellipse cx="1135" cy="575" rx="155" ry="36" fill="#7dcff5" stroke="#000" stroke-width="1.1"/>
+<text x="1135" y="571.5" font-size="12.5" text-anchor="middle">Kelola Pengiriman &amp; Pengembalian</text>
+<text x="1135" y="587.5" font-size="12.5" text-anchor="middle">Dana (Refund) Pesanan</text>
+<ellipse cx="1135" cy="690" rx="155" ry="36" fill="#7dcff5" stroke="#000" stroke-width="1.1"/>
+<text x="1135" y="686.5" font-size="12.5" text-anchor="middle">Kelola &amp; Menindaklanjuti</text>
+<text x="1135" y="702.5" font-size="12.5" text-anchor="middle">Pengajuan Konsultasi Jasa</text>
+<ellipse cx="1135" cy="805" rx="155" ry="36" fill="#7dcff5" stroke="#000" stroke-width="1.1"/>
+<text x="1135" y="801.5" font-size="12.5" text-anchor="middle">Lihat &amp; Cetak Laporan Penjualan</text>
+<text x="1135" y="817.5" font-size="12.5" text-anchor="middle">dan Konsultasi</text>
+</svg>

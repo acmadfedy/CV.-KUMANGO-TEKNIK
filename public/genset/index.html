@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Genset interaktif Kumango</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#eeeee6;font:14px Arial,sans-serif;background:transparent}.stage{height:340px;position:relative}canvas{width:100%;height:100%;cursor:grab;touch-action:pan-y}#tip{position:absolute;pointer-events:none;background:#292e27;padding:9px 12px;display:none;max-width:200px;font-size:14px}button,select{font:inherit;color:inherit;background:#30362e;border:1px solid #797e70;min-height:44px;padding:8px 12px;cursor:pointer;transition:background .2s}button:hover,button.on{background:#823b2b}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid #efb393;outline-offset:2px}.ctl{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;padding:0 10px}.hint{text-align:center;font-size:14px;color:#d0d2c9;margin:12px}#info{display:none}.gl-fail{padding:70px 25px;text-align:center;line-height:1.6}select{max-width:160px}@media(max-width:600px){.stage{height:270px}button,select{padding:6px 9px}}@media(min-width:1000px){.stage{height:365px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<div class="stage"><canvas id="gl" tabindex="0" aria-label="Model genset 3D. Gunakan tombol panah untuk memutar dan plus atau minus untuk zoom."></canvas><div id="tip"></div></div>
+<div class="ctl"><button id="bOpen" aria-pressed="false">Buka pintu</button><button id="bExp" aria-pressed="false">Exploded view</button><button id="bRun" aria-pressed="false">Animasi</button><button id="bReset">↺ Reset</button><select id="components" aria-label="Pilih komponen"><option value="">Komponen ＋</option></select></div>
+<p class="hint">Seret untuk memutar · Scroll untuk zoom · Klik komponen</p>
+<div id="info" aria-live="polite" style="position:absolute;top:24px;left:15px;right:15px;z-index:5;background:#252b23f5;border:1px solid #797e70;padding:16px;max-height:260px;overflow:auto;line-height:1.5"><button id="closeInfo" aria-label="Tutup informasi komponen" style="float:right">×</button><h3 id="iN"></h3><p id="iD"></p><p id="iF"></p></div>
+<script src="./three.min.js"></script><script src="./model.js"></script>
+</body></html>

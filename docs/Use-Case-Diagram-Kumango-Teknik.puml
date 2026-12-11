@@ -1,0 +1,71 @@
+@startuml
+left to right direction
+title Use Case Diagram CV. Kumango Teknik
+skinparam usecase { BackgroundColor #7dcff5 BorderColor black }
+actor Public
+actor Pembeli
+actor Administrator
+Pembeli --|> Public
+rectangle "Sistem Website Company Profile dan Penjualan CV. Kumango Teknik" #7dcff5 {
+  usecase "Lihat Profil Perusahaan & Legalitas" as UC01
+  usecase "Lihat Sertifikasi & Data Teknisi" as UC02
+  usecase "Lihat Portofolio Proyek" as UC03
+  usecase "Lihat Katalog Barang & Jasa" as UC04
+  usecase "Registrasi Akun" as UC05
+  usecase "Login Akun" as UC06
+  usecase "Kelola Profil Pelanggan" as UC07
+  usecase "Kelola Keranjang & Checkout Barang" as UC08
+  usecase "Pembayaran Otomatis via Payment Gateway" as UC09
+  usecase "Lihat Riwayat & Status Pemesanan" as UC10
+  usecase "Pengajuan Konsultasi Jasa" as UC11
+  usecase "Login Panel Administrator" as UC12
+  usecase "Kelola Data Profil & Legalitas Perusahaan" as UC13
+  usecase "Kelola Data Portofolio Proyek" as UC14
+  usecase "Kelola Master Data Barang" as UC15
+  usecase "Kelola Master Data Jasa" as UC16
+  usecase "Kelola Data Pelanggan" as UC17
+  usecase "Kelola Pengiriman & Pengembalian Dana (Refund) Pesanan" as UC18
+  usecase "Kelola & Menindaklanjuti Pengajuan Konsultasi Jasa" as UC19
+  usecase "Lihat & Cetak Laporan Penjualan dan Konsultasi" as UC20
+  usecase "Unduh Dokumen Legalitas (PDF ber-watermark)" as X1
+  usecase "Lupa Password" as X2
+  usecase "Ajukan Refund / Komplain" as X3
+  usecase "Cetak / Export Laporan (PDF & Excel)" as X4
+}
+Public -- UC01
+Public -- UC02
+Public -- UC03
+Public -- UC04
+Public -- UC05
+Pembeli -- UC06
+Pembeli -- UC07
+Pembeli -- UC08
+Pembeli -- UC10
+Pembeli -- UC11
+UC07 ..> UC06 : <<include>>
+UC08 ..> UC06 : <<include>>
+UC10 ..> UC06 : <<include>>
+UC11 ..> UC06 : <<include>>
+UC09 ..> UC08 : <<extend>>
+X1 ..> UC01 : <<extend>>
+X2 ..> UC06 : <<extend>>
+X3 ..> UC10 : <<extend>>
+Administrator -- UC12
+Administrator -- UC13
+Administrator -- UC14
+Administrator -- UC15
+Administrator -- UC16
+Administrator -- UC17
+Administrator -- UC18
+Administrator -- UC19
+Administrator -- UC20
+UC13 ..> UC12 : <<include>>
+UC14 ..> UC12 : <<include>>
+UC15 ..> UC12 : <<include>>
+UC16 ..> UC12 : <<include>>
+UC17 ..> UC12 : <<include>>
+UC18 ..> UC12 : <<include>>
+UC19 ..> UC12 : <<include>>
+UC20 ..> UC12 : <<include>>
+X4 ..> UC20 : <<extend>>
+@enduml

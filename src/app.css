@@ -1,0 +1,281 @@
+/* ===== Halaman tambahan (use case) — mengikuti token desain style.css ===== */
+nav { gap: 22px }
+nav a.active { color: #fff; border-color: var(--red) }
+.topActions { display: flex; align-items: center; gap: 12px }
+.cart { text-decoration: none; white-space: nowrap }
+a.red, a.outline { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px }
+.small, a.small, button.small { padding: 8px 14px !important; font-size: 13px }
+.danger { background: transparent; color: #ff8593; border: 1px solid #e3223688; border-radius: 8px; padding: 12px 20px; font-weight: 600 }
+.danger:hover { background: #e3223622 }
+button:disabled { opacity: .45; cursor: not-allowed; transform: none }
+.block { display: block; width: 100% } a.block { display: flex }
+.center { text-align: center } .right { text-align: right }
+.mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace }
+.err { color: #ff7f8c; font-size: 13px } .okText { color: #6ee7a8; font-size: 13px }
+.hint { color: var(--dim); font-size: 12.5px }
+.burger { display: none; background: transparent; border: 1px solid #ffffff44; color: #fff; border-radius: 8px; width: 42px; height: 42px; font-size: 20px }
+
+.acct { position: relative }
+.acctBtn { display: flex; align-items: center; gap: 8px; background: #ffffff0d; border: 1px solid #ffffff33; color: #fff; border-radius: 999px; padding: 4px 14px 4px 4px; font-weight: 600 }
+.acctBtn img, .acctBtn i { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; display: grid; place-items: center; background: var(--blue); font-style: normal }
+.dot { display: inline-grid; place-items: center; min-width: 18px; height: 18px; border-radius: 9px; background: var(--red); font-size: 11px; color: #fff; padding: 0 5px }
+.acctMenu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 220px; background: #0d2035; border: 1px solid #42566e; border-radius: 12px; padding: 8px; box-shadow: 0 16px 50px #0009; display: grid; z-index: 50 }
+.acctMenu a, .acctMenu button { text-align: left; background: none; border: 0; color: #dbe4ee; padding: 10px 12px; border-radius: 8px; text-decoration: none; display: flex; justify-content: space-between; align-items: center }
+.acctMenu a:hover, .acctMenu button:hover { background: #ffffff10; transform: none }
+
+.demoBanner { display: flex; gap: 14px; align-items: center; justify-content: center; padding: 9px 5%; background: linear-gradient(90deg, #1d55bd, #142f63); font-size: 13px; color: #e6eefb }
+.demoBanner button { background: none; border: 0; color: #fff; font-size: 20px }
+
+footer .footGrid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.3fr; gap: 28px; margin-bottom: 28px }
+.footGrid > div { display: grid; gap: 8px; align-content: start; font-size: 14px }
+.footGrid b { color: #fff; margin-bottom: 4px } .footGrid a { text-decoration: none; color: #b4c2d3 } .footGrid a:hover { color: #fff }
+
+/* ---------- layout halaman ---------- */
+.page { padding: 56px 5% 90px; max-width: 1320px; margin: 0 auto }
+.page.narrow { max-width: 760px }
+.pageHead { margin-bottom: 36px }
+.pageHead h1, .admHead h1 { font: 700 clamp(34px, 4.4vw, 56px)/1.05 'Space Grotesk', sans-serif; letter-spacing: -.03em; margin: 12px 0 14px }
+.pageHead h1 em { font-style: normal; color: var(--red2) }
+.pageHead .introText { max-width: 760px; color: var(--muted); line-height: 1.7 }
+.lead { color: #c9d5e3; line-height: 1.75; font-size: 16.5px }
+.back { display: inline-block; margin-bottom: 18px; color: var(--muted); text-decoration: none } .back:hover { color: #fff }
+.note { font-size: 13px; color: var(--dim); margin-top: 18px; line-height: 1.6 }
+.tag { display: inline-block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #ff8f9c; font-weight: 700 }
+.empty { display: grid; gap: 14px; justify-items: center; text-align: center; padding: 56px 20px; border: 1px dashed #3a4f68; border-radius: 14px; color: var(--muted) }
+.empty b { color: #fff; font-size: 18px }
+.panel { background: var(--card); border: 1px solid #293c52; border-radius: 14px; padding: 24px; margin-bottom: 20px; min-width: 0 }
+.panel h3 { margin: 0 0 14px; font-size: 18px }
+.panelHead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; align-items: end }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 16px; align-items: end }
+.grid4 > button, .grid2 > button { margin: 16px 0 }
+.span2 { grid-column: 1 / -1 }
+.split { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: start }
+.photoCard { margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid #293c52 } .photoCard img { width: 100%; display: block; aspect-ratio: 4/3; object-fit: cover }
+.photoCard figcaption { font-size: 13px; color: var(--dim) }
+
+/* forms */
+.field { display: block; margin: 16px 0; color: #c6d3e2; font-size: 14px }
+.field > span { display: block; margin-bottom: 8px; font-weight: 600 }
+.field input:not([type=checkbox]):not([type=radio]), .field select, .field textarea, .admHead input, .toolbar input, .toolbar select, table input {
+  display: block; width: 100%; background: #061426; color: #fff; border: 1px solid #42566e; border-radius: 8px; padding: 12px; font: inherit }
+.field input[type=file] { padding: 9px } .field textarea { resize: vertical }
+.field.hasErr input, .field.hasErr select, .field.hasErr textarea { border-color: #ff5c6c }
+.field .err, .field .hint { display: block; margin-top: 6px }
+input[type=checkbox] { accent-color: var(--red); width: 18px; height: 18px }
+.authCard { max-width: 480px; margin: 0 auto; background: var(--card); border: 1px solid #34465c; border-radius: 18px; padding: 36px; box-shadow: 0 20px 60px #0006 }
+.page.narrow .authCard { max-width: 560px }
+.authCard h2 { font: 700 30px 'Space Grotesk', sans-serif; margin: 10px 0 18px }
+.authCard .kumango-logo { margin-bottom: 14px }
+.captcha { display: flex; align-items: center; gap: 12px; border: 1px solid #42566e; background: #061426; border-radius: 8px; padding: 14px; margin: 16px 0; font-size: 14px }
+.captcha small { margin-left: auto; color: var(--dim); font-size: 11px }
+.linkBtn { background: none; border: 0; color: #ff8f9c; padding: 0; text-decoration: underline; font-size: 14px; display: inline-block; margin-top: 14px }
+.demoCred { margin-top: 18px; padding: 12px; border-radius: 8px; background: #1d55bd22; border: 1px solid #1d55bd66; font-size: 13px; color: #c9d8f3 }
+.demoCred code { color: #fff }
+
+/* alerts & badges */
+.alert { padding: 13px 16px; border-radius: 10px; margin: 0 0 16px; font-size: 14px; line-height: 1.55; border: 1px solid }
+.alert-info { background: #1d55bd1f; border-color: #1d55bd77; color: #cfe0ff }
+.alert-error { background: #e322361c; border-color: #e3223688; color: #ffc3ca }
+.alert-ok { background: #16a34a1c; border-color: #16a34a88; color: #b6f3cc }
+.alert-warn { background: #f59e0b1a; border-color: #f59e0b88; color: #fde3ad }
+.badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; border: 1px solid }
+.tone-green { color: #86efac; background: #16a34a22; border-color: #16a34a66 }
+.tone-blue { color: #a9c6ff; background: #1d55bd2b; border-color: #1d55bd88 }
+.tone-amber { color: #fcd38a; background: #f59e0b1f; border-color: #f59e0b77 }
+.tone-red { color: #ffa3ad; background: #e322361f; border-color: #e3223688 }
+.tone-violet { color: #d8b4fe; background: #8b5cf622; border-color: #8b5cf677 }
+.tone-grey { color: #c2ccd8; background: #ffffff10; border-color: #ffffff30 }
+.priceLine { display: flex; justify-content: space-between; align-items: center; margin: -8px 0 14px; font-size: 14px }
+.priceLine i { font-style: normal; font-size: 12px; font-weight: 700 } .priceLine .ok { color: #86efac } .priceLine .no { color: #ff8593 }
+.product { text-decoration: none; color: inherit }
+
+/* profil & sertifikasi */
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 22px 0 }
+.facts div { border: 1px solid #293c52; border-radius: 10px; padding: 12px 14px; background: #ffffff05 }
+.facts dt { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim) } .facts dd { margin: 4px 0 0; color: #fff }
+.docGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-top: 22px }
+.docCard { display: flex; flex-direction: column; gap: 8px; border: 1px solid #293c52; border-radius: 14px; padding: 20px; background: var(--card) }
+.docCard h3 { margin: 4px 0 0; font-size: 17px } .docCard p { margin: 0; color: var(--muted); font-size: 14px } .docCard button { margin-top: auto }
+.docIcon { width: 44px; height: 52px; border-radius: 6px; background: linear-gradient(160deg, #e32236, #9f1323); display: grid; place-items: center; font: 700 12px 'Space Grotesk'; color: #fff }
+.protect { user-select: none; -webkit-user-select: none }
+.protect img { pointer-events: none; -webkit-user-drag: none }
+.certGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; margin: 22px 0 46px }
+.cert { border: 1px solid #293c52; border-radius: 14px; padding: 16px; background: var(--card) }
+.certPaper { position: relative; aspect-ratio: 1.414; border-radius: 8px; padding: 18px; display: grid; align-content: center; justify-items: center; text-align: center; gap: 6px; background: repeating-linear-gradient(45deg, #ffffff04 0 10px, transparent 10px 20px), linear-gradient(160deg, #f5efe2, #e3d9c3); color: #2b2416; border: 6px double #b8963e; overflow: hidden }
+.certPaper::after { content: 'KUMANGO TEKNIK · KUMANGO TEKNIK'; position: absolute; font: 700 22px 'Space Grotesk'; color: #00000012; transform: rotate(-24deg); white-space: nowrap }
+.certPaper b { font: 700 15px 'Space Grotesk' } .certPaper small { font-size: 11px }
+.cert h3 { font-size: 16px; margin: 14px 0 4px } .cert p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.55 }
+.techGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 20px }
+.tech { border: 1px solid #293c52; border-radius: 14px; padding: 18px; background: var(--card); display: grid; gap: 6px }
+.tech i { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(140deg, var(--blue), #0c2a63); display: grid; place-items: center; font: 700 20px 'Space Grotesk'; font-style: normal }
+.tech b { font-size: 16px } .tech small { color: var(--muted); line-height: 1.5 }
+
+/* portofolio */
+.filters, .seg { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px }
+.filters a, .filters button, .seg button { border: 1px solid #ffffff33; background: transparent; color: #d1d9e4; padding: 9px 16px; border-radius: 999px; font-size: 14px; text-decoration: none }
+.filters a.on, .filters button.on, .seg button.on, .filters a.active { background: var(--red); border-color: var(--red); color: #fff }
+.pfGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px }
+.pfCard { display: block; text-decoration: none; color: inherit; border: 1px solid #293c52; border-radius: 14px; overflow: hidden; background: var(--card); transition: transform .3s, border-color .3s }
+.pfCard:hover { transform: translateY(-5px); border-color: #e3223677 }
+.pfImg { aspect-ratio: 4/3; overflow: hidden; background: #0a1b31 } .pfImg img { width: 100%; height: 100%; object-fit: cover; display: block }
+.pfCard > div:last-child, .pfCard figcaption { padding: 14px 16px 18px } .pfCard h3 { margin: 6px 0 4px; font-size: 16px; line-height: 1.4 } .pfCard p { margin: 0; color: var(--dim); font-size: 13px }
+.pager { display: flex; justify-content: center; gap: 8px; margin-top: 30px; flex-wrap: wrap }
+.pager a, .pager button { min-width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid #ffffff33; border-radius: 8px; text-decoration: none; background: transparent; color: #fff }
+.pager .on, .pager .active { background: var(--red); border-color: var(--red) }
+.detail { display: grid; grid-template-columns: 1.2fr .8fr; gap: 36px; align-items: start }
+.detailImg { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 14px; border: 1px solid #293c52; display: block; background: #0a1b31 }
+.thumbs { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap }
+.thumbs img, .thumbs button { width: 84px; height: 64px; object-fit: cover; border-radius: 8px; border: 2px solid transparent; padding: 0; background: none; overflow: hidden }
+.thumbs button img { width: 100%; height: 100%; border: 0 } .thumbs .on { border-color: var(--red) }
+.detailTitle { font: 700 clamp(28px, 3vw, 40px)/1.15 'Space Grotesk', sans-serif; margin: 10px 0 16px }
+
+/* katalog */
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 22px }
+.toolbar input { flex: 1; min-width: 220px; width: auto } .toolbar select { width: auto }
+.toolbar .seg { margin: 0 }
+.catGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px }
+.catCard { display: flex; flex-direction: column; border: 1px solid #293c52; border-radius: 14px; padding: 16px; background: var(--card); color: inherit }
+.catCard > a { text-decoration: none; color: inherit }
+.catImg { position: relative; height: 170px; border-radius: 10px; overflow: hidden; display: grid; place-items: center; background: linear-gradient(140deg, #173050, #081426) }
+.catImg img { width: 100%; height: 100%; object-fit: cover } .catImg .badge { position: absolute; left: 10px; top: 10px }
+.catIcon { font-size: 64px; color: #9db2c8 } .catIcon svg { width: 64px; height: 64px }
+.catCard h3 { margin: 14px 0 6px; font-size: 17px; line-height: 1.35 } .catCard p { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; line-height: 1.55 }
+.priceRow { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 10px; gap: 10px }
+.price { font: 700 20px 'Space Grotesk', sans-serif; color: #fff }
+.catCard button { margin-top: 12px; width: 100% }
+.jasaGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px }
+.jasaCol { border: 1px solid #293c52; border-radius: 14px; padding: 20px; background: var(--card) }
+.jasaCol h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px }
+.jasaItem { border-top: 1px solid #ffffff14; padding: 12px 0; display: grid; gap: 4px }
+.jasaItem small { color: var(--muted); line-height: 1.5 } .jasaItem .rowAct { margin-top: 6px }
+.qtyRow { display: flex; align-items: center; gap: 14px; margin: 20px 0; flex-wrap: wrap }
+.qty { display: inline-flex; align-items: center; border: 1px solid #42566e; border-radius: 8px; overflow: hidden }
+.qty button { background: #ffffff0d; border: 0; color: #fff; width: 40px; height: 42px; font-size: 18px }
+.qty button:hover { transform: none; background: #ffffff1c }
+.qty input, .qty span { width: 56px; text-align: center; background: transparent; border: 0; color: #fff; font: inherit }
+
+/* keranjang, checkout, bayar */
+.table { width: 100%; border-collapse: collapse; font-size: 14px }
+.panel:has(> .table) { overflow-x: auto }
+.table th { text-align: left; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); font-weight: 700; padding: 10px 10px; border-bottom: 1px solid #ffffff22 }
+.table td { padding: 12px 10px; border-bottom: 1px solid #ffffff12; vertical-align: middle }
+.table td small.block { margin-top: 2px }
+.iconBtn { background: none; border: 0; color: #ff7f8c; font-size: 20px; padding: 4px 8px }
+.checkout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, .8fr); gap: 24px; align-items: start }
+.summaryBox { position: sticky; top: 100px }
+.summaryBox p, .rowLine { display: flex; justify-content: space-between; gap: 12px; margin: 10px 0; font-size: 14.5px; align-items: center }
+.total { border-top: 1px solid #ffffff22; padding-top: 14px; font-size: 18px !important; font-weight: 700 }
+.payGroup { margin: 18px 0 } .payGroup > b { display: block; margin-bottom: 10px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim) }
+.payOpts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px }
+.payOpts label, .payOpts button { display: flex; align-items: center; gap: 10px; border: 1px solid #42566e; border-radius: 10px; padding: 12px 14px; background: #061426; color: #fff; font-size: 14px; cursor: pointer }
+.payOpts .on, .payOpts label:has(input:checked) { border-color: var(--red); background: #e3223618 }
+.payBox { text-align: center; max-width: 560px; margin: 0 auto }
+.qr { width: 220px; height: 220px; margin: 18px auto; background: #fff; padding: 12px; border-radius: 12px }
+.qr svg { width: 100%; height: 100%; stroke: none }
+.vaCode { font: 700 clamp(22px, 4vw, 32px) ui-monospace, monospace; letter-spacing: .08em; padding: 16px; border: 1px dashed #ffffff55; border-radius: 10px; margin: 14px 0; color: #fff; word-break: break-all }
+.okIcon { width: 72px; height: 72px; margin: 0 auto 10px; border-radius: 50%; background: #16a34a; display: grid; place-items: center; font-size: 36px; color: #fff }
+.notices { display: grid; gap: 8px; margin-bottom: 20px }
+.notices p { margin: 0; padding: 10px 14px; border-radius: 10px; background: #1d55bd1c; border-left: 3px solid var(--blue); font-size: 14px }
+.timeline { list-style: none; margin: 10px 0 0; padding: 0 0 0 18px; border-left: 2px solid #ffffff22; display: grid; gap: 12px }
+.timeline li { position: relative; font-size: 14px; color: #d2dce9; line-height: 1.5 }
+.timeline li::before { content: ''; position: absolute; left: -24px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--red) }
+.timeline small { display: block; color: var(--dim); font-size: 12px }
+.avatarRow { display: flex; align-items: center; gap: 18px; margin-bottom: 10px; flex-wrap: wrap }
+.avatar { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; background: var(--blue); display: grid; place-items: center; font: 700 34px 'Space Grotesk' }
+
+/* pengajuan jasa */
+.consultForm { display: grid; gap: 18px }
+.step { display: grid; grid-template-columns: 44px 1fr; gap: 16px; background: var(--card); border: 1px solid #293c52; border-radius: 14px; padding: 22px }
+.step > b { width: 40px; height: 40px; border-radius: 50%; background: var(--red); display: grid; place-items: center; font: 700 17px 'Space Grotesk' }
+.step h3 { margin: 6px 0 12px }
+.choice { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px }
+.choice button { border: 1px solid #42566e; background: #061426; color: #dbe4ee; border-radius: 10px; padding: 11px 16px; text-align: left }
+.choice button.on { border-color: var(--red); background: #e3223620; color: #fff }
+.choice small { color: var(--dim) }
+.consultCard { border: 1px solid #293c52; border-radius: 14px; padding: 20px; background: var(--card); margin-bottom: 16px }
+.consultCard h3 { margin: 0 0 6px }
+
+.dialog.wide { max-width: 860px }
+.dialog h2.dialogTitle { font-size: 26px; margin: 0 0 18px; padding-right: 30px }
+.dialog h3 { font-size: 15px; margin: 22px 0 10px; color: #fff }
+.dialog .red.span2 { margin-top: 0 }
+
+/* ---------- admin ---------- */
+.admin { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh; background: var(--bg) }
+.side { background: #040e1c; border-right: 1px solid var(--line); padding: 18px 12px; display: flex; flex-direction: column; gap: 2px; position: sticky; top: 0; height: 100vh; overflow: auto }
+.side .brand { font-size: 13px; margin: 0 8px 18px } .side .kumango-logo { width: 52px; height: 40px }
+.side > a:not(.brand) { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; border-radius: 8px; text-decoration: none; color: #c3cfdd; font-size: 14px }
+.side > a:not(.brand):hover { background: #ffffff0c; color: #fff }
+.side > a.on { background: var(--red); color: #fff }
+.side > a b { background: #fff; color: var(--red); border-radius: 9px; font-size: 11px; padding: 1px 7px }
+.side > a.on b { background: #fff2 ; color: #fff }
+.sideFoot { margin-top: auto; display: grid; gap: 6px; padding-top: 16px; border-top: 1px solid var(--line) }
+.sideFoot a, .sideFoot button { background: none; border: 0; color: #9fb1c5; text-align: left; padding: 8px 14px; font-size: 13px; text-decoration: none }
+.sideFoot a:hover, .sideFoot button:hover { color: #fff; transform: none }
+.adminMain { padding: 28px 3% 70px; min-width: 0 }
+.admHead { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px; margin-bottom: 22px }
+.admHead h1 { font-size: clamp(26px, 3vw, 38px); margin: 8px 0 0 }
+.admHead .actions { margin: 0 } .admHead input { width: 280px }
+.adminBurger { display: none; margin-bottom: 12px }
+.adminLogin { min-height: 100vh; display: grid; place-items: center; padding: 30px 5%; background: radial-gradient(ellipse at 70% 20%, #1d55bd33, transparent 60%), var(--bg) }
+.adminLogin .authCard { width: 100%; text-align: left }
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; margin-bottom: 22px }
+.kpi { background: var(--card); border: 1px solid #293c52; border-radius: 12px; padding: 16px 18px; display: grid; gap: 6px }
+.kpi small { color: var(--dim); font-size: 12px; letter-spacing: .06em; text-transform: uppercase } .kpi b { font: 700 24px 'Space Grotesk', sans-serif }
+.rowAct { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end }
+.thumb { width: 64px; height: 48px; object-fit: cover; border-radius: 6px; display: block; background: #0a1b31 }
+.thumb.big { width: 160px; height: 120px; margin-bottom: 12px }
+.thumbEdit { position: relative } .thumbEdit img { width: 96px; height: 72px; object-fit: cover; border-radius: 8px; display: block }
+.thumbEdit button { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: var(--red); color: #fff; font-size: 14px; line-height: 1; padding: 0 }
+.bars { display: flex; align-items: flex-end; gap: 8px; height: 180px; padding: 10px 0 0; margin: 10px 0 22px; border-bottom: 1px solid #ffffff22; overflow-x: auto }
+.barCol { flex: 1; min-width: 34px; max-width: 70px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px }
+.barCol span { display: block; width: 100%; min-height: 4px; background: linear-gradient(180deg, var(--red2), var(--red)); border-radius: 6px 6px 0 0 }
+.barCol small { font-size: 11px; color: var(--dim) }
+.kop { display: flex; align-items: center; gap: 16px; padding-bottom: 14px; border-bottom: 3px double #ffffff55; margin-bottom: 18px }
+.kop img { width: 74px; height: 58px; object-fit: contain } .kop div { display: grid; gap: 2px } .kop b { font: 700 20px 'Space Grotesk' } .kop span { font-size: 12.5px; color: var(--muted) }
+.report h2 { font: 700 24px 'Space Grotesk'; margin: 6px 0 4px }
+
+/* ---------- responsif ---------- */
+@media (max-width: 1280px) { nav { gap: 16px } nav a { font-size: 13px } }
+@media (max-width: 1100px) {
+  .burger { display: grid; place-items: center }
+  header.top nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; background: #061426f7; border-bottom: 1px solid var(--line); padding: 8px 5% 16px }
+  header.top nav.open { display: flex }
+  header.top nav a { padding: 13px 0; border-bottom: 1px solid #ffffff10; font-size: 15px }
+  .split, .detail, .checkout { grid-template-columns: 1fr }
+  .summaryBox { position: static }
+  .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  footer .footGrid { grid-template-columns: 1fr 1fr }
+  .admin { grid-template-columns: 1fr }
+  .side { position: fixed; left: 0; top: 0; bottom: 0; width: 260px; z-index: 60; transform: translateX(-100%); transition: transform .25s }
+  .side.open { transform: none; box-shadow: 20px 0 60px #000a }
+  .adminBurger { display: grid; place-items: center }
+}
+@media (max-width: 700px) {
+  header.top { flex-wrap: nowrap; position: sticky } header.top nav { order: 0; width: auto; overflow: visible }
+  .brand span { display: none }
+  .cart { padding: 9px 12px; font-size: 13px }
+  .acctBtn span { display: none } .acctBtn { padding: 4px }
+  .page { padding: 34px 5% 70px }
+  .grid2, .grid4, .facts { grid-template-columns: 1fr }
+  .grid4 > button, .grid2 > button { margin: 6px 0 }
+  footer .footGrid { grid-template-columns: 1fr }
+  .authCard { padding: 24px 20px }
+  .step { grid-template-columns: 1fr; padding: 18px } .step > b { width: 34px; height: 34px }
+  .admHead input { width: 100% }
+  .demoBanner { font-size: 12px }
+  .table { font-size: 13px }
+}
+
+/* ---------- cetak laporan (UC-20) ---------- */
+@media print {
+  .demoBanner, header.top, footer, .side, .noPrint, .adminBurger, .admHead { display: none !important }
+  body, .admin, .adminMain { background: #fff !important; color: #000 !important; display: block; padding: 0 }
+  .panel { border: 0; background: #fff; padding: 0; color: #000 }
+  .kpi { background: #fff; border-color: #999; color: #000 }
+  .table th, .table td, .kop span, .muted, .barCol small, .kpi small { color: #000 !important; border-color: #999 }
+  .kop { border-color: #000 } .barCol span { background: #c81e30 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+}
+.catCard a, .catCard h3 a { text-decoration: none; color: inherit }
+.page .seg, .adminMain .seg { border: 0; padding: 0; background: none; border-radius: 0 }
