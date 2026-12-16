@@ -13,7 +13,7 @@ const MENU: [string, string][] = [
 
 /* ================= UC-12 Login Panel Administrator ================= */
 function AdminLogin() {
-  const [email, setEmail] = useState(''); const [pw, setPw] = useState(''); const [msg, setMsg] = useState('')
+  const [email, setEmail] = useState(''); const [pw, setPw] = useState(''); const [showPw, setShowPw] = useState(false); const [msg, setMsg] = useState('')
   const submit = (e: FormEvent) => { e.preventDefault(); const r = loginAdmin(email, pw); if (!r.ok) setMsg(r.msg) }
   return (
     <div className="adminLogin">
@@ -23,7 +23,11 @@ function AdminLogin() {
         <h2>Login Administrator</h2>
         {msg && <Alert kind="error">{msg}</Alert>}
         <Field label="Username atau email administrator"><input value={email} onChange={e => setEmail(e.target.value)} autoComplete="off" name="admin-user" required /></Field>
-        <Field label="Kata sandi"><input type="password" value={pw} onChange={e => setPw(e.target.value)} autoComplete="new-password" name="admin-pass" required /></Field>
+        <Field label="Kata sandi"><input type={showPw ? 'text' : 'password'} value={pw} onChange={e => setPw(e.target.value)} autoComplete="new-password" name="admin-pass" required /></Field>
+        <label className="showPw">
+          <input type="checkbox" checked={showPw} onChange={e => setShowPw(e.target.checked)} />
+          <span>Tampilkan kata sandi</span>
+        </label>
         <button className="red block">Masuk ke Panel</button>
         <p className="demoCred">Akun demo: <code>admin</code> atau <code>admin@kumangoteknik.com</code>, kata sandi <code>Admin2026</code>
           <button type="button" className="linkBtn" onClick={() => { setEmail('admin@kumangoteknik.com'); setPw('Admin2026'); setMsg('') }}>Isi otomatis akun demo</button></p>

@@ -279,3 +279,7 @@ input[type=checkbox] { accent-color: var(--red); width: 18px; height: 18px }
 }
 .catCard a, .catCard h3 a { text-decoration: none; color: inherit }
 .page .seg, .adminMain .seg { border: 0; padding: 0; background: none; border-radius: 0 }
+
+.showPw { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: #c9d8f3; cursor: pointer; margin: -4px 0 14px; user-select: none }
+.pwRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -4px 0 14px }
+.pwRow .showPw, .pwRow .linkBtn { margin: 0 }

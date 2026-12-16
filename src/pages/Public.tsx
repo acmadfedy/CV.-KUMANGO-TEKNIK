@@ -268,6 +268,7 @@ function ProductDetail({ id }: { id: string }) {
 /* ================= UC-05 Registrasi Akun ================= */
 export function DaftarPage() {
   const [v, setV] = useState({ name: '', email: '', phone: '', address: '', password: '', confirm: '', human: false })
+  const [showPw, setShowPw] = useState(false)
   const [err, setErr] = useState<Record<string, string>>({})
   const [ok, setOk] = useState(false)
   const set = (k: keyof typeof v) => (e: { target: { value: string } }) => setV(s => ({ ...s, [k]: e.target.value }))
@@ -301,9 +302,13 @@ export function DaftarPage() {
         </div>
         <Field label="Alamat *" error={err.address}><textarea rows={2} value={v.address} onChange={set('address')} /></Field>
         <div className="grid2">
-          <Field label="Kata sandi *" error={err.password} hint="Min. 8 karakter, huruf + angka"><input type="password" value={v.password} onChange={set('password')} autoComplete="new-password" /></Field>
-          <Field label="Ulangi kata sandi *" error={err.confirm}><input type="password" value={v.confirm} onChange={set('confirm')} autoComplete="new-password" /></Field>
+          <Field label="Kata sandi *" error={err.password} hint="Min. 8 karakter, huruf + angka"><input type={showPw ? 'text' : 'password'} value={v.password} onChange={set('password')} autoComplete="new-password" /></Field>
+          <Field label="Ulangi kata sandi *" error={err.confirm}><input type={showPw ? 'text' : 'password'} value={v.confirm} onChange={set('confirm')} autoComplete="new-password" /></Field>
         </div>
+        <label className="showPw">
+          <input type="checkbox" checked={showPw} onChange={e => setShowPw(e.target.checked)} />
+          <span>Tampilkan kata sandi</span>
+        </label>
         <label className={`captcha ${err.human ? 'hasErr' : ''}`}>
           <input type="checkbox" checked={v.human} onChange={e => setV(s => ({ ...s, human: e.target.checked }))} />
           <span>Saya bukan robot</span><small>verifikasi demo — ganti dengan Google reCAPTCHA saat backend tersedia</small>
@@ -321,6 +326,7 @@ export function LoginPage() {
   const { query } = useRoute()
   const [email, setEmail] = useState(query.get('email') || '')
   const [password, setPassword] = useState('')
+  const [showPw, setShowPw] = useState(false)
   const [msg, setMsg] = useState('')
   const [forgot, setForgot] = useState(false)
   const [sent, setSent] = useState(false)
@@ -352,8 +358,14 @@ export function LoginPage() {
         <h2>Masuk ke akun Anda</h2>
         {msg && <Alert kind="error">{msg}</Alert>}
         <Field label="Email"><input type="text" inputMode="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="username" required /></Field>
-        <Field label="Kata sandi"><input type="password" value={password} onChange={e => setPassword(e.target.value)} autoComplete="current-password" required /></Field>
-        <button type="button" className="linkBtn right" onClick={() => setForgot(true)}>Lupa password?</button>
+        <Field label="Kata sandi"><input type={showPw ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} autoComplete="current-password" required /></Field>
+        <div className="pwRow">
+          <label className="showPw">
+            <input type="checkbox" checked={showPw} onChange={e => setShowPw(e.target.checked)} />
+            <span>Tampilkan kata sandi</span>
+          </label>
+          <button type="button" className="linkBtn" onClick={() => setForgot(true)}>Lupa password?</button>
+        </div>
         <button className="red block" type="submit">Masuk</button>
         <p className="muted center">Belum punya akun? <a href="#/daftar">Daftar</a></p>
         <p className="demoCred">Akun demo Pembeli: <code>pembeli@demo.id</code> / <code>Demo1234</code>
@@ -363,4 +375,3 @@ export function LoginPage() {
     </div>
   )
 }
-

@@ -328,6 +328,7 @@ export function ProfilePage() {
     update(d => { d.users.find(u => u.id === user.id)!.photo = data })
     setMsg({ k: 'ok', t: 'Foto profil diperbarui.' })
   }
+  const [showPw, setShowPw] = useState(false)
   const changePw = (e: FormEvent) => {
     e.preventDefault()
     if (pw.old !== user.password) { setPwMsg({ k: 'error', t: 'Kata sandi lama salah.' }); return }
@@ -353,8 +354,12 @@ export function ProfilePage() {
         <form className="panel" onSubmit={changePw}>
           <h3>Ubah kata sandi</h3>
           {pwMsg && <Alert kind={pwMsg.k}>{pwMsg.t}</Alert>}
-          <Field label="Kata sandi lama"><input type="password" value={pw.old} onChange={e => setPw(s => ({ ...s, old: e.target.value }))} /></Field>
-          <Field label="Kata sandi baru" hint="Min. 8 karakter, huruf + angka"><input type="password" value={pw.next} onChange={e => setPw(s => ({ ...s, next: e.target.value }))} /></Field>
+          <Field label="Kata sandi lama"><input type={showPw ? 'text' : 'password'} value={pw.old} onChange={e => setPw(s => ({ ...s, old: e.target.value }))} /></Field>
+          <Field label="Kata sandi baru" hint="Min. 8 karakter, huruf + angka"><input type={showPw ? 'text' : 'password'} value={pw.next} onChange={e => setPw(s => ({ ...s, next: e.target.value }))} /></Field>
+          <label className="showPw">
+            <input type="checkbox" checked={showPw} onChange={e => setShowPw(e.target.checked)} />
+            <span>Tampilkan kata sandi</span>
+          </label>
           <button className="outline" type="submit">Perbarui kata sandi</button>
         </form>
       </div>
