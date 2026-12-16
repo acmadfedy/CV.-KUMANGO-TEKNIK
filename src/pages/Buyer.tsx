@@ -328,7 +328,7 @@ export function ProfilePage() {
     update(d => { d.users.find(u => u.id === user.id)!.photo = data })
     setMsg({ k: 'ok', t: 'Foto profil diperbarui.' })
   }
-  const [showPw, setShowPw] = useState(false)
+ const [showPw, setShowPw] = useState(false)
   const changePw = (e: FormEvent) => {
     e.preventDefault()
     if (pw.old !== user.password) { setPwMsg({ k: 'error', t: 'Kata sandi lama salah.' }); return }

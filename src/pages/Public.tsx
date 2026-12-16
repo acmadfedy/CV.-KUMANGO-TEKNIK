@@ -332,7 +332,6 @@ export function LoginPage() {
   const [sent, setSent] = useState(false)
   const submit = (e: FormEvent) => {
     e.preventDefault()
-    // Bila kredensial administrator dimasukkan di sini, langsung arahkan ke Panel Administrator
     if (loginAdmin(email, password).ok) { go('/admin'); return }
     const r = loginUser(email, password)
     if (!r.ok) { setMsg(r.msg); return }
