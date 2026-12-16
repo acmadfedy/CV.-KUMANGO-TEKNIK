@@ -143,14 +143,8 @@ function seed(): DB {
   }
 }
 
-/* ---------------------------- store + XAMPP MySQL API ---------------------------- */
-const API_BASE =
-  typeof window !== 'undefined' &&
-  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
-  window.location.port !== '' &&
-  window.location.port !== '80'
-    ? 'http://localhost/kumango-teknik/api'
-    : `${import.meta.env.BASE_URL}api`
+/* ---------------------------- store + TiDB Cloud API ---------------------------- */
+const API_BASE = `${import.meta.env.BASE_URL}api`
 
 let state: DB = load()
 const listeners = new Set<() => void>()
@@ -163,21 +157,21 @@ function load(): DB {
   return seed()
 }
 export let storageError = ''
-function syncToMySQL(payload: DB) {
-  fetch(`${API_BASE}/state.php`, {
+function syncToTiDB(payload: DB) {
+  fetch(`${API_BASE}/state`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
-  }).catch(() => { /* fallback ke localStorage jika Apache offline */ })
+  }).catch(() => { /* fallback ke localStorage jika offline */ })
 }
 function persist() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); storageError = '' }
   catch { storageError = 'Penyimpanan lokal browser penuh.' }
-  syncToMySQL(state)
+  syncToTiDB(state)
 }
-// Rehidrasi data dari MySQL XAMPP saat aplikasi dimuat
+// Rehidrasi data dari TiDB Cloud saat aplikasi dimuat
 if (typeof window !== 'undefined') {
-  fetch(`${API_BASE}/state.php`)
+  fetch(`${API_BASE}/state`)
     .then(r => r.json())
     .then((remote: DB & { seeded?: boolean }) => {
       if (remote && remote.version === VERSION && Array.isArray(remote.products)) {
@@ -185,8 +179,8 @@ if (typeof window !== 'undefined') {
         try { localStorage.setItem(KEY, JSON.stringify(state)) } catch { /* */ }
         listeners.forEach(l => l())
       } else if (remote && remote.seeded === false) {
-        // Seed awal otomatis ke database MySQL saat baru di-import
-        syncToMySQL(state)
+        // Seed awal otomatis ke TiDB Cloud saat pertama kali dibuka
+        syncToTiDB(state)
       }
     })
     .catch(() => { /* gunakan cache lokal jika API belum aktif */ })
@@ -259,41 +253,22 @@ export function expireOrders() {
   })
 }
 
-/* ---------------------------- file helpers (Auto-upload ke folder uploads/ XAMPP) ---------------------------- */
-async function uploadDataUrlToServer(dataUrl: string, filename: string, folder: string): Promise<string> {
-  try {
-    const res = await fetch(`${API_BASE}/upload.php`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ dataUrl, filename, folder }),
-    })
-    const json = await res.json()
-    if (json && json.ok && typeof json.path === 'string') return json.path
-  } catch { /* fallback ke dataUrl */ }
-  return dataUrl
-}
-export async function readAsDataURL(f: File, folder = 'legalitas') {
-  const dataUrl = await new Promise<string>((res, rej) => {
+/* ---------------------------- file helpers ---------------------------- */
+export async function readAsDataURL(f: File) {
+  return new Promise<string>((res, rej) => {
     const r = new FileReader()
     r.onload = () => res(String(r.result))
     r.onerror = rej
     r.readAsDataURL(f)
   })
-  return uploadDataUrlToServer(dataUrl, f.name, folder)
 }
-/** Perkecil foto lalu unggah ke server XAMPP (uploads/) dengan fallback Data URL. */
-export async function compressImage(f: File, max = 1000, q = .78, folder = 'portofolio') {
-  const rawUrl = await new Promise<string>((res, rej) => {
-    const r = new FileReader()
-    r.onload = () => res(String(r.result))
-    r.onerror = rej
-    r.readAsDataURL(f)
-  })
+/** Perkecil foto agar ringan disimpan di database cloud. */
+export async function compressImage(f: File, max = 1000, q = .78) {
+  const rawUrl = await readAsDataURL(f)
   const img = await new Promise<HTMLImageElement>((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = rawUrl })
   const s = Math.min(1, max / Math.max(img.width, img.height))
   const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s)
   c.getContext('2d')!.drawImage(img, 0, 0, c.width, c.height)
-  const compressed = c.toDataURL('image/jpeg', q)
-  return uploadDataUrlToServer(compressed, f.name || 'image.jpg', folder)
+  return c.toDataURL('image/jpeg', q)
 }
 export const isPDF = (f: File) => f.type === 'application/pdf' || /\.pdf$/i.test(f.name)

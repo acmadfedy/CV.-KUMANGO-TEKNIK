@@ -271,8 +271,11 @@ export function DaftarPage() {
   const [showPw, setShowPw] = useState(false)
   const [err, setErr] = useState<Record<string, string>>({})
   const [ok, setOk] = useState(false)
+  const [loading, setLoading] = useState(false)
+
   const set = (k: keyof typeof v) => (e: { target: { value: string } }) => setV(s => ({ ...s, [k]: e.target.value }))
-  const submit = (e: FormEvent) => {
+
+  const submit = async (e: FormEvent) => {
     e.preventDefault()
     const er: Record<string, string> = {}
     if (v.name.trim().length < 3) er.name = 'Nama lengkap wajib diisi.'
@@ -285,10 +288,53 @@ export function DaftarPage() {
     if (!v.human) er.human = 'Centang verifikasi bahwa Anda bukan robot.'
     setErr(er)
     if (Object.keys(er).length) return
-    update(d => { d.users.push({ id: uid(), name: v.name.trim(), email: v.email.trim(), phone: v.phone, address: v.address.trim(), password: v.password, status: 'Aktif', createdAt: new Date().toISOString(), failed: 0 }) })
-    setOk(true)
-    setTimeout(() => go(`/login?email=${encodeURIComponent(v.email.trim())}`), 1600)
+
+    setLoading(true)
+    try {
+      const res = await fetch('/api/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'register',
+          nama: v.name.trim(),
+          email: v.email.trim(),
+          password: v.password,
+          no_hp: v.phone,
+          alamat: v.address.trim(),
+        }),
+      })
+      const data = await res.json()
+
+      if (!res.ok) {
+        setErr({ email: data.error || 'Registrasi gagal disimpan ke database.' })
+        setLoading(false)
+        return
+      }
+
+      // Sinkronkan ke state lokal agar sesi useCurrentUser() tetap terbaca
+      update(d => {
+        d.users.push({
+          id: String(data.userId || uid()),
+          name: v.name.trim(),
+          email: v.email.trim(),
+          phone: v.phone,
+          address: v.address.trim(),
+          password: v.password,
+          status: 'Aktif',
+          createdAt: new Date().toISOString(),
+          failed: 0,
+        })
+      })
+
+      setOk(true)
+      setTimeout(() => go(`/login?email=${encodeURIComponent(v.email.trim())}`), 1600)
+    } catch {
+      setErr({ email: 'Gagal terhubung ke server database.' })
+    } finally {
+      setLoading(false)
+    }
   }
+
   return (
     <div className="page narrow">
       <form className="authCard" onSubmit={submit} noValidate>
@@ -314,7 +360,7 @@ export function DaftarPage() {
           <span>Saya bukan robot</span><small>verifikasi demo — ganti dengan Google reCAPTCHA saat backend tersedia</small>
         </label>
         {err.human && <small className="err">{err.human}</small>}
-        <button className="red block" type="submit">Kirim / Registrasi</button>
+        <button className="red block" type="submit" disabled={loading}>{loading ? 'Menyimpan...' : 'Kirim / Registrasi'}</button>
         <p className="muted center">Sudah punya akun? <a href="#/login">Masuk</a></p>
       </form>
     </div>
@@ -330,13 +376,72 @@ export function LoginPage() {
   const [msg, setMsg] = useState('')
   const [forgot, setForgot] = useState(false)
   const [sent, setSent] = useState(false)
-  const submit = (e: FormEvent) => {
+  const [loading, setLoading] = useState(false)
+
+  const submit = async (e: FormEvent) => {
     e.preventDefault()
+    setMsg('')
+
+    // Cek login admin lokal jika memakai kredensial bawaan lib/app
     if (loginAdmin(email, password).ok) { go('/admin'); return }
-    const r = loginUser(email, password)
-    if (!r.ok) { setMsg(r.msg); return }
-    go(query.get('next') || '/katalog')
+
+    setLoading(true)
+    try {
+      const res = await fetch('/api/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'login', email: email.trim(), password }),
+      })
+      const data = await res.json()
+
+      if (res.ok && data.user) {
+        if (data.user.role === 'admin' || data.user.role === 'teknisi') {
+          localStorage.setItem('tidb_admin', JSON.stringify(data.user))
+          go('/admin')
+          return
+        }
+
+        // Pastikan user dari TiDB Cloud juga terdaftar di state lokal agar sesi App.tsx aktif
+        const exists = getDB().users.some(u => u.email.toLowerCase() === data.user.email.toLowerCase())
+        if (!exists) {
+          update(d => {
+            d.users.push({
+              id: String(data.user.id),
+              name: data.user.nama,
+              email: data.user.email,
+              phone: data.user.no_hp || '',
+              address: data.user.pelanggan?.alamat || '-',
+              password,
+              status: 'Aktif',
+              createdAt: new Date().toISOString(),
+              failed: 0,
+            })
+          })
+        }
+
+        const r = loginUser(data.user.email, password)
+        if (!r.ok) { setMsg(r.msg); return }
+        go(query.get('next') || '/katalog')
+        return
+      }
+
+      // Fallback ke akun demo lokal (misal pembeli@demo.id) jika belum ada di TiDB Cloud
+      const rLocal = loginUser(email, password)
+      if (rLocal.ok) {
+        go(query.get('next') || '/katalog')
+        return
+      }
+
+      setMsg(data.error || rLocal.msg)
+    } catch {
+      const rLocal = loginUser(email, password)
+      if (rLocal.ok) { go(query.get('next') || '/katalog'); return }
+      setMsg('Gagal terhubung ke server.')
+    } finally {
+      setLoading(false)
+    }
   }
+
   if (forgot) return (
     <div className="page narrow">
       <form className="authCard" onSubmit={e => { e.preventDefault(); if (validEmail(email)) setSent(true) }}>
@@ -350,6 +455,7 @@ export function LoginPage() {
       </form>
     </div>
   )
+
   return (
     <div className="page narrow">
       <form className="authCard" onSubmit={submit}>
@@ -365,7 +471,7 @@ export function LoginPage() {
           </label>
           <button type="button" className="linkBtn" onClick={() => setForgot(true)}>Lupa password?</button>
         </div>
-        <button className="red block" type="submit">Masuk</button>
+        <button className="red block" type="submit" disabled={loading}>{loading ? 'Memeriksa...' : 'Masuk'}</button>
         <p className="muted center">Belum punya akun? <a href="#/daftar">Daftar</a></p>
         <p className="demoCred">Akun demo Pembeli: <code>pembeli@demo.id</code> / <code>Demo1234</code>
           <button type="button" className="linkBtn" onClick={() => { setEmail('pembeli@demo.id'); setPassword('Demo1234'); setMsg('') }}>Isi otomatis akun demo</button></p>
