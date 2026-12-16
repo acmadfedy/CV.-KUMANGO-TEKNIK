@@ -24,7 +24,11 @@ export function Header() {
         <span>KUMANGO TEKNIK</span>
       </a>
       <nav aria-label="Navigasi utama" className={open ? 'open' : ''}>
-        {NAV.map(([n, to]) => <a key={to} href={`#${to}`} className={active(to) ? 'active' : ''}>{n}</a>)} <a href="#/#contact" onClick={e => { e.preventDefault(); go('/'); setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 80) }}>Kontak</a> </nav> <div className="topActions"> <a className="cart" href="#/keranjang" aria-label={`Keranjang, ${cartCount} item`}>Keranjang <b>{cartCount}</b></a>
+        {NAV.map(([n, to]) => <a key={to} href={`#${to}`} className={active(to) ? 'active' : ''}>{n}</a>)}
+        <a href="#/#contact" onClick={e => { e.preventDefault(); go('/'); setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 80) }}>Kontak</a>
+      </nav>
+      <div className="topActions">
+        <a className="cart" href="#/keranjang" aria-label={`Keranjang, ${cartCount} item`}>Keranjang <b>{cartCount}</b></a>
         {user ? (
           <div className="acct">
             <button className="acctBtn" onClick={() => setMenu(m => !m)} aria-expanded={menu}>
@@ -55,7 +59,48 @@ export function Footer() {
     <footer>
       <div className="footGrid">
         <div>
-          <div className="brand"><img className="kumango-logo" src={`${BASE}logo-kumango.png`} alt="" />KUMANGO TEKNIK</div> <p>Engineering · Electrical · Mechanical · Civil Work</p> </div> <div><b>Perusahaan</b><a href="#/profil">Profil & Legalitas</a><a href="#/sertifikasi">Sertifikasi & Teknisi</a><a href="#/portofolio">Portofolio Proyek</a></div> <div><b>Layanan</b><a href="#/katalog">Katalog Barang & Jasa</a><a href="#/pengajuan-jasa">Pengajuan Konsultasi Jasa</a><a href="#/daftar">Registrasi Akun</a></div> <div><b>Kontak</b><span>{c.address}</span><span>{c.phone}</span><span>{c.email}</span></div> </div> <small>© {new Date().getFullYear()} {c.name} · <a href="#/admin">Panel Administrator</a></small> </footer> ) }  export function DemoBanner() { const [hide, setHide] = useState(() => sessionStorage.getItem('kmg-banner') === '1') useEffect(() => { if (hide) return const timer = setTimeout(() => { sessionStorage.setItem('kmg-banner', '1') setHide(true) }, 4000) return () => clearTimeout(timer) }, [hide]) if (hide) return null return ( <div className="demoBanner"> <span><b>Terhubung ke XAMPP MySQL (db_kumango_teknik):</b> data akun, katalog, pesanan &amp; pengajuan jasa disinkronkan ke database MySQL.</span> </div> ) }  /** Halaman yang membutuhkan login Pembeli. */ export function RequireUser({ children }: { children: ReactNode }) { const user = useCurrentUser() const { path } = useRoute() if (!user) return ( <div className="page narrow"> <div className="authCard"> <div className="sectionTag">PERLU LOGIN</div> <h2>Silakan masuk terlebih dahulu</h2> <p className="muted">Fitur ini hanya untuk Pembeli yang sudah terdaftar.</p> <div className="actions"> <a className="red" href={`#/login?next=${encodeURIComponent(path)}`}>Masuk</a>
+          <div className="brand"><img className="kumango-logo" src={`${BASE}logo-kumango.png`} alt="" />KUMANGO TEKNIK</div>
+          <p>Engineering · Electrical · Mechanical · Civil Work</p>
+        </div>
+        <div><b>Perusahaan</b><a href="#/profil">Profil & Legalitas</a><a href="#/sertifikasi">Sertifikasi & Teknisi</a><a href="#/portofolio">Portofolio Proyek</a></div>
+        <div><b>Layanan</b><a href="#/katalog">Katalog Barang & Jasa</a><a href="#/pengajuan-jasa">Pengajuan Konsultasi Jasa</a><a href="#/daftar">Registrasi Akun</a></div>
+        <div><b>Kontak</b><span>{c.address}</span><span>{c.phone}</span><span>{c.email}</span></div>
+      </div>
+      <small>© {new Date().getFullYear()} {c.name} · <a href="#/admin">Panel Administrator</a></small>
+    </footer>
+  )
+}
+
+export function DemoBanner() {
+  const [hide, setHide] = useState(() => sessionStorage.getItem('kmg-banner') === '1')
+  useEffect(() => {
+    if (hide) return
+    const timer = setTimeout(() => {
+      sessionStorage.setItem('kmg-banner', '1')
+      setHide(true)
+    }, 4000)
+    return () => clearTimeout(timer)
+  }, [hide])
+  if (hide) return null
+  return (
+    <div className="demoBanner">
+      <span><b>Terhubung ke XAMPP MySQL (db_kumango_teknik):</b> data akun, katalog, pesanan &amp; pengajuan jasa disinkronkan ke database MySQL.</span>
+    </div>
+  )
+}
+
+/** Halaman yang membutuhkan login Pembeli. */
+export function RequireUser({ children }: { children: ReactNode }) {
+  const user = useCurrentUser()
+  const { path } = useRoute()
+  if (!user) return (
+    <div className="page narrow">
+      <div className="authCard">
+        <div className="sectionTag">PERLU LOGIN</div>
+        <h2>Silakan masuk terlebih dahulu</h2>
+        <p className="muted">Fitur ini hanya untuk Pembeli yang sudah terdaftar.</p>
+        <div className="actions">
+          <a className="red" href={`#/login?next=${encodeURIComponent(path)}`}>Masuk</a>
           <a className="outline" href="#/daftar">Daftar akun</a>
         </div>
       </div>
