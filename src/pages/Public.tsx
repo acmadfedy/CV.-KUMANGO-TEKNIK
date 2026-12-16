@@ -473,8 +473,6 @@ export function LoginPage() {
         </div>
         <button className="red block" type="submit" disabled={loading}>{loading ? 'Memeriksa...' : 'Masuk'}</button>
         <p className="muted center">Belum punya akun? <a href="#/daftar">Daftar</a></p>
-        <p className="demoCred">Akun demo Pembeli: <code>pembeli@demo.id</code> / <code>Demo1234</code>
-          <button type="button" className="linkBtn" onClick={() => { setEmail('pembeli@demo.id'); setPassword('Demo1234'); setMsg('') }}>Isi otomatis akun demo</button></p>
         {msg && <button type="button" className="linkBtn" onClick={() => { if (confirm('Kembalikan data demo di browser ini ke kondisi awal? Akun yang Anda daftarkan sendiri akan terhapus.')) { resetDB(); setMsg('') } }}>Masih gagal? Reset data demo di browser ini</button>}
       </form>
     </div>

@@ -201,3 +201,111 @@ footer { padding: 40px 6%; border-top: 1px solid var(--line); color: #b4c2d3 } f
   .two, .vision { grid-template-columns: 1fr } .stripCards, .cards, .gallery, .products { grid-template-columns: 1fr }
   .structureRow div { width: 100% } .dialog { padding: 28px 22px } .labSide, .labFoot, .labBar { padding-left: 18px; padding-right: 18px }
 }
+
+/* ================= RESPONSIVE KHUSUS LAYAR HP ================= */
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  main,
+  .page,
+  .page.narrow {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    overflow-x: hidden;
+  }
+
+  /* Menu navigasi & footer agar tidak melebar keluar layar */
+  header nav,
+  footer {
+    max-width: 100% !important;
+    flex-wrap: wrap !important;
+  }
+
+  /* Paksa semua grid multi-kolom (Beranda, Katalog, Portofolio, Keranjang, Pembelian) jadi 1 kolom rapi di HP */
+  .grid2,
+  .split,
+  .vision,
+  .detail,
+  .docGrid,
+  .certGrid,
+  .techGrid,
+  .pfGrid,
+  .catGrid,
+  .jasaGrid,
+  .cartGrid,
+  .checkoutGrid,
+  .summaryGrid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 16px !important;
+  }
+
+  /* Mencegah teks & kartu terpotong di sisi kanan */
+  section,
+  article,
+  .catCard,
+  .pfCard,
+  .docCard,
+  .cert,
+  .tech,
+  .jasaCol,
+  .authCard,
+  .card {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+
+  /* Baris tombol, harga, filter, dan input */
+  .toolbar,
+  .filters,
+  .qtyRow,
+  .pwRow,
+  .priceRow {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Tabel di halaman Keranjang & Pesanan agar tidak merusak lebar layar */
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  h1,
+  .detailTitle {
+    font-size: clamp(1.6rem, 7vw, 2.2rem) !important;
+    line-height: 1.2 !important;
+  }
+}
